@@ -1,6 +1,6 @@
 {
 	"name": "viracocha",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"packageManager": "pnpm@11.25.0",
 	"description": "SvelteKit toolkit for building metadata-driven CRUD interfaces with tables, forms, and actions",
 	"license": "MIT",

@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-12-05
+
+### Fixed
+
+- **The README documents `truncateUpTo` instead of `formatTruncateTextUpTo`.** That formatter was removed long before `1.0.0`, in favour of the `truncateUpTo` option on an attribute, which truncates a list column's text and combines with any `formatter`. The README still described the old one, so following it failed with `Module 'viracocha' has no exported member 'formatTruncateTextUpTo'`. If you still import it, replace `formatter: formatTruncateTextUpTo(80)` with `truncateUpTo: 80`.
+
 ## [1.0.1] - 2026-12-05
 
 The first release made by the GitHub workflow: from here on, creating a release publishes to npm.

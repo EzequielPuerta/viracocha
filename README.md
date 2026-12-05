@@ -54,7 +54,7 @@ A SvelteKit toolkit that forges forms, tables, actions, and CRUD workflows from 
   - [Formatters](#formatters)
     - [`formatBoolean`](#formatboolean)
     - [`formatDatetime`](#formatdatetime)
-    - [`formatTruncateTextUpTo`](#formattruncatetextupto)
+    - [`truncateUpTo`](#truncateupto)
     - [`formatInstance`](#formatinstance)
   - [Custom Cell Components](#custom-cell-components)
     - [Example: avatar column](#example-avatar-column)
@@ -1122,19 +1122,20 @@ publishedAt: {
 },
 ```
 
-### `formatTruncateTextUpTo`
+### `truncateUpTo`
 
-Truncates long text to a maximum character count, appending `…`.
+Truncates long text in a list column to a maximum character count, appending `…`. It is an option on the attribute, not a formatter, so it combines with any `formatter`: the truncation is applied to the formatter's output (or, with no formatter, to the raw value as text).
 
 ```ts
-import { formatTruncateTextUpTo } from 'viracocha';
-
 description: {
   label: 'Description',
   type: AttributeType.textarea,
-  formatter: formatTruncateTextUpTo(80),
+  truncateUpTo: 80,
 },
 ```
+
+> [!NOTE]
+> Only the list view is truncated. The Read view and the Create/Update forms always show the full value.
 
 ### `formatInstance`
 
