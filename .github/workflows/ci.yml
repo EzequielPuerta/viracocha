@@ -12,7 +12,7 @@ concurrency:
 jobs:
   verify:
     name: Lint, types, tests and build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Playwright does not support ubuntu-latest (26.04) yet
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
