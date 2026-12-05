@@ -1,0 +1,40 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/).
+
+## [1.0.1] - 2026-12-05
+
+The first release made by the GitHub workflow: from here on, creating a release publishes to npm.
+
+### Added
+
+- **Automatic checks.** Every pull request and every push to `main` runs ESLint, `svelte-check`, the unit tests, the Playwright end-to-end tests, and the package build with `publint`.
+- **Publishing from GitHub.** Creating a GitHub release tagged `vX.Y.Z` publishes that version to npm with Trusted Publishing, after re-running the checks and confirming the tag matches the `version` in `package.json`.
+- **`lint:eslint` script.** ESLint on its own, which is what the checks run: `lint` also runs `prettier --check`, which still reports style differences in files that predate this project.
+- **This changelog**, shipped in the package.
+
+### Fixed
+
+- **ESLint errors in `Select` and `MultiSelect`.** A leftover `svelte-ignore a11y_no_noninteractive_element_interactions` comment on each one suppressed a warning that never fires. Behaviour is unchanged.
+
+### Changed
+
+- **`packageManager`** is pinned to `pnpm@11.25.0`, so CI and local installs use the same pnpm.
+
+## [1.0.0] - 2026-12-05
+
+Viracocha is the former `runeforge` (last version `0.0.66`) under a new name, with the same components and behaviour: a SvelteKit toolkit for metadata-driven CRUD interfaces with tables, forms and actions. This release changes names only, so moving a project over is a search and replace; no component, prop or behaviour was altered.
+
+### Changed
+
+- **The package is `viracocha`.** Install it with `pnpm add viracocha` and import from `'viracocha'`, `'viracocha/icons/bootstrap'` and `'viracocha/tailwind.css'`.
+- **Public types were renamed.** `RuneforgeConfig` is now `ViracochaConfig` and `RuneforgeStrings` is now `ViracochaStrings`.
+- **CSS custom properties start with `--viracocha-`** instead of `--runeforge-` (`--viracocha-crud-max-width`, `--viracocha-form-max-width`, `--viracocha-crud-title-size`, `--viracocha-breadcrumb-font-size`, `--viracocha-breadcrumb-icon-size`, `--viracocha-tree-max-height` and `--viracocha-sticky-header-top`). A stylesheet that still sets the old names loses those overrides without any error.
+- **New logo.**
+
+### Migrating from `runeforge`
+
+1. Replace the dependency: `pnpm remove runeforge && pnpm add viracocha`.
+2. Replace `runeforge` with `viracocha` in imports, including `runeforge/tailwind.css` and `runeforge/icons/bootstrap`.
+3. Rename `RuneforgeConfig` and `RuneforgeStrings` to `ViracochaConfig` and `ViracochaStrings`.
+4. Rename every `--runeforge-*` custom property in your CSS and in `style` attributes to `--viracocha-*`.

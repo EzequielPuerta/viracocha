@@ -169,7 +169,6 @@
   actually-interactive element inside already has correct native semantics.
 -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <div class="relative w-full" bind:this={containerEl} onfocusout={onFocusOut} onkeydown={onKeydown}>
 	{#if name}
 		<input type="hidden" {name} value={JSON.stringify(value)} />
