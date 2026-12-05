@@ -73,9 +73,18 @@ test.describe('GenericCRUD - reorder (compare / multiDrag / page-flip)', () => {
 		if (!wrapperBox) throw new Error('Could not measure the table wrapper');
 
 		// Hover near the right edge — the fixture sets `pageFlipThresholdMs: 300`.
-		await page.mouse.move(wrapperBox.x + wrapperBox.width - 20, wrapperBox.y + wrapperBox.height / 2, {
-			steps: 3
-		});
+		// With `multiDrag` the drag is a native HTML5 one, and headless Chromium
+		// (as driven by Playwright's mouse) stops delivering `dragover` once it
+		// starts, so the pointer's position is reported the way the browser
+		// would: as a `dragover` on the document, which is what the table reads.
+		await page.evaluate(
+			({ x, y }) => {
+				document.dispatchEvent(
+					new DragEvent('dragover', { clientX: x, clientY: y, bubbles: true, cancelable: true })
+				);
+			},
+			{ x: wrapperBox.x + wrapperBox.width - 20, y: wrapperBox.y + wrapperBox.height / 2 }
+		);
 		await expect(page.getByText(/Mostrando 11.16 de 16/)).toBeVisible({ timeout: 3000 });
 
 		// Drop back inside the table — position doesn't matter for this test.
