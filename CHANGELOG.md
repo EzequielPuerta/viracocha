@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] - 2026-12-11
+
+### Fixed
+
+- **The read and edit views could show the wrong record.** `GenericCRUD` took the first object in the page data that has the `idKey`, and SvelteKit puts what the layouts return ahead of what the page returns, so an app whose layout returns the signed-in `user` got the user's data (an empty edit form, or the user's `id` sent to the `read` endpoint) instead of the record. It now looks first under the `dataKey`: have `load` return the single record under that same key when the URL has `?id=` (`{ articles: article }`), as it returns the list otherwise. A record under any other key is still found the old way, so existing pages keep working; moving it under the `dataKey` is what makes the choice certain.
+
+### Changed
+
+- **The README's example `load` returns the record under the `dataKey`** (`{ articles: article }`), and the paragraphs on `load` and `dataKey` explain it.
+
 ## [1.0.2] - 2026-12-05
 
 ### Fixed

@@ -110,10 +110,12 @@
 
 	const excluded = $derived(new Set([...AUTO_EXCLUDED, idKey]));
 
+	const isRecord = (v: unknown): v is T => v !== null && typeof v === 'object' && !Array.isArray(v) && idKey in (v as object);
+	// `load` returns the list under `dataKey`, and the one record under the same key when the URL has `?id=`. Otherwise (a record under another
+	// key) the first object in the page data that has the `idKey` is taken, which layout data such as `user` can get ahead of.
 	const singleInstance = $derived<T | undefined>(
-		Object.values(page.data as Record<string, unknown>).find(
-			(v) => v !== null && typeof v === 'object' && !Array.isArray(v) && idKey in (v as object)
-		) as T | undefined
+		(dataKey ? [(page.data as Record<string, unknown>)[dataKey]].find(isRecord) : undefined) ??
+			Object.values(page.data as Record<string, unknown>).find(isRecord)
 	);
 
 	let activeAction = $state<{ action: CustomAction<T>; item: T } | null>(null);

@@ -276,7 +276,7 @@ export const load: PageServerLoad = async ({ url }) => {
   if (id) {
     const article = await Article.findById(id).lean<IArticle>();
     if (!article) error(404, 'Not found');
-    return { article };
+    return { articles: article };
   }
   const articles = await Article.find({}).sort({ createdAt: -1 }).lean<IArticle[]>();
   return { articles };
@@ -312,7 +312,7 @@ export const actions: Actions = {
 };
 ```
 
-The `load` function returns a single record when `?id=` is present (used by the read/edit views), or the full list otherwise.
+The `load` function returns a single record when `?id=` is present (used by the read/edit views), or the full list otherwise. Either way it goes under the same key, the `dataKey`: an array there is the list, an object is the record. (A record under another key still works: the first object in the page data that has the `idKey` is taken, but that guess can land on something else with an `id`, such as the `user` an app's layout returns.)
 
 ### 4. Add the page component
 
@@ -339,7 +339,7 @@ The `load` function returns a single record when `?id=` is present (used by the 
 />
 ```
 
-`dataKey` must match the key returned by the load function for the list. Each `endpoint` maps to a SvelteKit form action on the same page.
+`dataKey` must match the key returned by the load function for the list (and for the single record, see above). Each `endpoint` maps to a SvelteKit form action on the same page.
 
 If your records use a different identifier field than `_id` (e.g. a plain `id`), pass the `idKey` prop:
 
