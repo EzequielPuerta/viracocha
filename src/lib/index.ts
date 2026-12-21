@@ -54,7 +54,8 @@ export { defaultIconSet } from './icons/sets/default.js';
 
 // i18n
 export type { ViracochaStrings } from './i18n/types.js';
-export { setStrings, getStrings } from './i18n/context.js';
+export { getStrings, setLocale, getLocale } from './i18n/context.js';
+export { registerLocale, availableLocales } from './i18n/locales.js';
 export { es } from './i18n/es.js';
 export { en } from './i18n/en.js';
 

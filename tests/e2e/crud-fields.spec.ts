@@ -56,7 +56,7 @@ test.describe('GenericCRUD - grouped fields, conditional disable, validation', (
 
 	// ─── Validation ──────────────────────────────────────────────────────────────
 	// Default i18n strings are Spanish (viracocha's `getStrings()` fallback),
-	// since this demo route doesn't call `setStrings(en)` — same as /test/crud's
+	// since this demo route doesn't call `setLocale('en')` — same as /test/crud's
 	// own spec asserting Spanish button labels.
 
 	test('create: rejects a quantity above max', async ({ page }) => {

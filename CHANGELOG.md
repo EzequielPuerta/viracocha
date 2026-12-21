@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.0.0] - 2026-12-21
+
+### Added
+
+- **Languages by name.** `setLocale('en')` (or `setLocale(() => data.locale)`, to follow a language that changes) sets the language of a component tree; `getLocale()` reads it back; `registerLocale('pt', { … })` adds a language, falling back to its base language and then to Spanish for what it leaves out; `availableLocales()` lists them. `es` and `en` still come bundled. `setLocale` takes the words to change as a second argument: `setLocale('en', { save: 'Confirm' })`.
+
+### Removed
+
+- **`setStrings` is gone (breaking).** `setLocale` does what it did: `setStrings(en)` becomes `setLocale('en')`, and `setStrings({ save: 'Confirm' })` becomes `setLocale('es', { save: 'Confirm' })`.
+
 ## [1.0.3] - 2026-12-11
 
 ### Fixed

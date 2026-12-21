@@ -63,6 +63,9 @@ A SvelteKit toolkit that forges forms, tables, actions, and CRUD workflows from 
     - [Switch to English](#switch-to-english)
     - [Override individual strings](#override-individual-strings)
     - [Full `ViracochaStrings` reference](#full-viracochastrings-reference)
+    - [Pick a language](#pick-a-language)
+    - [Change a few words](#change-a-few-words)
+    - [Add a language](#add-a-language)
     - [Bundled locales](#bundled-locales)
   - [Icon System](#icon-system)
   - [Running Tests](#running-tests)
@@ -1261,32 +1264,51 @@ Only the SVG files a row actually references are ever fetched — nothing is bun
 
 ## Internationalization
 
-All UI strings default to **Spanish** (Argentina). To switch to another language, call `setStrings` in your root layout with a full or partial `ViracochaStrings` object. Values you omit fall back to the Spanish defaults.
+All UI strings default to **Spanish** (Argentina). `es` and `en` come with viracocha, and a language can be added.
 
-### Switch to English
+### Pick a language
 
-```ts
+Set it for a whole component tree with `setLocale`, in the root layout. Pass a function to follow a language that changes (a language switcher, the signed-in person's profile):
+
+```svelte
 <!-- +layout.svelte -->
 <script>
-  import { setStrings, en } from 'viracocha';
+  import { setLocale } from 'viracocha';
+  let { data, children } = $props();
 
-  setStrings(en);
+  setLocale(() => data.locale);   // or setLocale('en')
 </script>
 ```
 
-### Override individual strings
+`getLocale()` gives that language back, for anything of yours that depends on it (`Intl.DateTimeFormat(getLocale())`). Both only work while a component is being created, like any Svelte context. An unknown language shows Spanish.
 
-```ts
+### Change a few words
+
+`setLocale` takes the words to change as a second argument. They go over that language, and follow it if it changes:
+
+```svelte
 <script>
-  import { setStrings } from 'viracocha';
+  import { setLocale } from 'viracocha';
 
-  setStrings({
+  setLocale('en', {
     create: 'New',
     save: 'Confirm',
-    required: (field) => `${field} cannot be blank`,
+    required: (field) => `${field} cannot be blank`
   });
 </script>
 ```
+
+A call sets the whole language of its subtree: it does not add to what an ancestor set.
+
+### Add a language
+
+```ts
+import { registerLocale } from 'viracocha';
+
+registerLocale('pt', { save: 'Salvar', cancel: 'Cancelar', required: (field) => `${field} é obrigatório` });
+```
+
+Whatever it leaves out falls back to its base language (`pt` for `pt-BR`) and then to Spanish, so a language can be added in pieces. `availableLocales()` lists the ones `setLocale` accepts.
 
 ### Full `ViracochaStrings` reference
 

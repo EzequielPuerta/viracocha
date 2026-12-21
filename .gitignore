@@ -25,3 +25,5 @@ vite.config.ts.timestamp-*
 
 # Test
 test-results
+# Local packs (installed into apps with file:)
+*.tgz
