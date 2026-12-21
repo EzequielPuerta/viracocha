@@ -12,6 +12,12 @@ A SvelteKit toolkit that forges forms, tables, actions, and CRUD workflows from 
 
 ---
 
+[![npm](https://img.shields.io/npm/v/viracocha?label=npm&logo=npm&logoColor=white)](https://www.npmjs.com/package/viracocha)
+[![GitHub release (latest by date)](https://img.shields.io/github/v/release/EzequielPuerta/viracocha?label=Latest%20Release&display_name=tag&logo=github&logoColor=white)](https://github.com/EzequielPuerta/viracocha/releases/latest)
+![GitHub License](https://img.shields.io/github/license/EzequielPuerta/viracocha?label=License&logo=github&logoColor=white)
+[![CI](https://img.shields.io/github/actions/workflow/status/EzequielPuerta/viracocha/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/EzequielPuerta/viracocha/actions/workflows/ci.yml)
+[![CodeQL](https://img.shields.io/github/actions/workflow/status/EzequielPuerta/viracocha/codeql.yml?branch=main&label=CodeQL&logo=github&logoColor=white)](https://github.com/EzequielPuerta/viracocha/actions/workflows/codeql.yml)
+
 ## Table of Contents
 
 - [Viracocha](#viracocha)
