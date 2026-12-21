@@ -8,6 +8,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - **Languages by name.** `setLocale('en')` (or `setLocale(() => data.locale)`, to follow a language that changes) sets the language of a component tree; `getLocale()` reads it back; `registerLocale('pt', { … })` adds a language, falling back to its base language and then to Spanish for what it leaves out; `availableLocales()` lists them. `es` and `en` still come bundled. `setLocale` takes the words to change as a second argument: `setLocale('en', { save: 'Confirm' })`.
 
+### Changed
+
+- **The README shows status badges** for npm, the latest release, the license, CI and CodeQL.
+
 ### Removed
 
 - **`setStrings` is gone (breaking).** `setLocale` does what it did: `setStrings(en)` becomes `setLocale('en')`, and `setStrings({ save: 'Confirm' })` becomes `setLocale('es', { save: 'Confirm' })`.
