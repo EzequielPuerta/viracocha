@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.0] - 2026-12-23
+
+### Added
+
+- **`accept` for file fields.** The file types the input takes, as in the HTML attribute (`'.csv,.json'`, `'image/*'`). It is passed to the input and checked before submit.
+- **`preview` for file fields that take images:** `'avatar'` (default) or `'thumbnail'`, the whole image uncropped and nothing while there is none.
+- **`fileType` string** for that error (breaking only for a custom `ViracochaStrings` object written out in full).
+
+### Changed
+
+- **A file field shows an image preview only if its `accept` includes images.** It used to show it always. Add `accept: 'image/*'` to the fields that hold a picture.
+
 ## [2.0.0] - 2026-12-21
 
 ### Added

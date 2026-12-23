@@ -161,6 +161,14 @@ export type AttributeMetadata = {
    * `submission_date`. Return an error message, or `undefined` when the
    * value is valid. */
   validate?: ValidateResolver;
+  /** File fields only: the file types the input takes, as in the HTML `accept`
+   * attribute (`'.csv,.json'`, `'image/*'`). Also checked before submit. The
+   * avatar preview is shown only when it takes images. */
+  accept?: string;
+  /** File fields that take images only (see `accept`): how the picture is shown
+   * above the input. `'avatar'` (default) is a circle with the record's initials
+   * while there is none; `'thumbnail'` is the whole image, uncropped. */
+  preview?: 'avatar' | 'thumbnail';
   /** Textarea fields only: the HTML `rows` attribute, controlling height. */
   rows?: number;
   /** Embedded fields only: schema for each item added through the "+" modal. */

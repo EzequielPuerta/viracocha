@@ -43,6 +43,10 @@ export interface FieldDefinition<T extends object = Record<string, unknown>> {
 	pattern?: string;
 	/** See `AttributeMetadata.validate`. */
 	validate?: (value: unknown, record: Record<string, unknown>) => string | undefined;
+	/** File fields only: see `AttributeMetadata.accept`. */
+	accept?: string;
+	/** File fields only: see `AttributeMetadata.preview`. */
+	preview?: 'avatar' | 'thumbnail';
 	/** Textarea fields only: the HTML `rows` attribute, controlling height. */
 	rows?: number;
 	/** Embedded fields only: sub-field definitions for each item, built from
