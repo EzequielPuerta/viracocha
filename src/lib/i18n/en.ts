@@ -49,5 +49,6 @@ export const en: ViracochaStrings = {
 	minLength: (field, min) => `${field} must be at least ${min} characters`,
 	maxLength: (field, max) => `${field} must be at most ${max} characters`,
 	pattern: (field) => `${field} has an invalid format`,
+	fileType: (field, accept) => `${field} must be a file of type ${accept}`,
 	serverError: 'Unexpected server error.'
 };

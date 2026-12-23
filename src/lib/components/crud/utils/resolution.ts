@@ -87,6 +87,8 @@ export function buildFieldDefinitions<T extends object = Record<string, unknown>
 			maxLength: m.maxLength,
 			pattern: m.pattern,
 			validate: m.validate,
+			accept: m.accept,
+			preview: m.preview,
 			rows: m.rows,
 			fields: m.fields ? buildFieldDefinitions(m.fields, data, excludedFlag, new Set()) : undefined,
 			itemLabel: m.itemLabel,

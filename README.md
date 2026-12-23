@@ -39,6 +39,7 @@ A SvelteKit toolkit that forges forms, tables, actions, and CRUD workflows from 
     - [Attribute reference](#attribute-reference)
     - [Validation](#validation)
     - [Conditional fields](#conditional-fields)
+    - [Field actions](#field-actions)
     - [Field grouping](#field-grouping)
     - [Field rows](#field-rows)
     - [Default values](#default-values)
@@ -53,7 +54,7 @@ A SvelteKit toolkit that forges forms, tables, actions, and CRUD workflows from 
       - [Custom bulk actions](#custom-bulk-actions)
       - [Exporting data (CSV/XLSX)](#exporting-data-csvxlsx)
       - [Reordering rows](#reordering-rows)
-      - [Server-side pagination, sorting & filtering](#server-side-pagination-sorting--filtering)
+      - [Server-side pagination, sorting \& filtering](#server-side-pagination-sorting--filtering)
     - [PaginatedTable](#paginatedtable)
     - [Form Components](#form-components)
     - [Shared Components](#shared-components)
@@ -66,12 +67,10 @@ A SvelteKit toolkit that forges forms, tables, actions, and CRUD workflows from 
     - [Example: avatar column](#example-avatar-column)
     - [Example: icon column](#example-icon-column)
   - [Internationalization](#internationalization)
-    - [Switch to English](#switch-to-english)
-    - [Override individual strings](#override-individual-strings)
-    - [Full `ViracochaStrings` reference](#full-viracochastrings-reference)
     - [Pick a language](#pick-a-language)
     - [Change a few words](#change-a-few-words)
     - [Add a language](#add-a-language)
+    - [Full `ViracochaStrings` reference](#full-viracochastrings-reference)
     - [Bundled locales](#bundled-locales)
   - [Icon System](#icon-system)
   - [Running Tests](#running-tests)
@@ -377,6 +376,8 @@ Every entry in an `InterfaceMetadata<T>` object is an `AttributeMetadata` — a 
 | `min` / `max` | `number` | `number` | Numeric range validation |
 | `integer` | `boolean` | `number` | Rejects non-whole numbers |
 | `minLength` / `maxLength` | `number` | text-like | Character-count validation |
+| `accept` | `string` | `file` | File types the input takes, as in the HTML attribute (`'.csv,.json'`, `'image/*'`). Checked before submit; the picture preview is shown only if it includes images |
+| `preview` | `'avatar' \| 'thumbnail'` | `file` | How the image of a field that accepts images is shown: a circle with initials as placeholder (default), or the whole image |
 | `pattern` | `string` | text-like | Regex the value must match (`new RegExp(pattern)`) |
 | `validate` | `(value, record) => string \| undefined` | all | Custom validation, including cross-field rules — see [Validation](#validation) |
 | `actions` | `FieldButtonAction[]` | all | Extra buttons rendered next to the field's label — see [Field actions](#field-actions) |
@@ -400,7 +401,7 @@ Every entry in an `InterfaceMetadata<T>` object is an `AttributeMetadata` — a 
 
 ### Validation
 
-`required`, `min`/`max`, `integer`, `minLength`/`maxLength`, and `pattern` are checked client-side on submit, before the request hits your form action. Every failure is surfaced through the same field-level error UI (and the same translatable strings) regardless of which rule failed, so your server-side checks and Viracocha's checks look identical to the user.
+`required`, `min`/`max`, `integer`, `minLength`/`maxLength`, `pattern` and a file field's `accept` are checked client-side on submit, before the request hits your form action. Every failure is surfaced through the same field-level error UI (and the same translatable strings) regardless of which rule failed, so your server-side checks and Viracocha's checks look identical to the user.
 
 ```ts
 code: {
@@ -1213,6 +1214,7 @@ export const userMeta = {
   photo: {
     label: 'Photo',
     type: AttributeType.file,
+    accept: 'image/*',
     component: UserAvatar,
     sortable: false,
     filterable: false,
@@ -1262,7 +1264,7 @@ Only the SVG files a row actually references are ever fetched — nothing is bun
 > ```ts
 > import { AvatarCell, IconCell } from 'viracocha';
 >
-> photo: { label: 'Photo', type: AttributeType.file, component: AvatarCell },
+> photo: { label: 'Photo', type: AttributeType.file, accept: 'image/*', component: AvatarCell },
 > icon:  { label: 'Icon',  type: AttributeType.text, component: IconCell  },
 > ```
 

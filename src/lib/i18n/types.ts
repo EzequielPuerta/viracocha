@@ -79,5 +79,6 @@ export interface ViracochaStrings {
 	minLength: (field: string, min: number) => string;
 	maxLength: (field: string, max: number) => string;
 	pattern: (field: string) => string;
+	fileType: (field: string, accept: string) => string;
 	serverError: string;
 }

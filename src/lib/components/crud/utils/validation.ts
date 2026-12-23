@@ -1,5 +1,6 @@
 import type { FieldDefinition } from '$lib/types/crud/fields.js';
 import { fieldLabel } from './misc.js';
+import { isAccepted } from './files.js';
 import type { ViracochaStrings } from '$lib/i18n/types.js';
 
 // Shared by Create.svelte/Update.svelte's client-side pre-submit check. Errors
@@ -36,6 +37,14 @@ export function validateAll<T extends object = Record<string, unknown>>(
 				if (message) errors[field.attribute] = message;
 			}
 			continue;
+		}
+
+		if (field.type === 'file' && field.accept) {
+			const file = formData.get(field.attribute);
+			if (file instanceof File && file.name && !isAccepted(file, field.accept)) {
+				errors[field.attribute] = strings.fileType(fieldLabel(field), field.accept);
+				continue;
+			}
 		}
 
 		const val = String(formData.get(field.attribute) ?? '').trim();

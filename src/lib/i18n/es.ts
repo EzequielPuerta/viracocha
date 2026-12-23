@@ -49,5 +49,6 @@ export const es: ViracochaStrings = {
 	minLength: (field, min) => `${field} debe tener al menos ${min} caracteres`,
 	maxLength: (field, max) => `${field} debe tener como máximo ${max} caracteres`,
 	pattern: (field) => `${field} tiene un formato inválido`,
+	fileType: (field, accept) => `${field} tiene que ser un archivo de tipo ${accept}`,
 	serverError: 'Error inesperado del servidor.'
 };
